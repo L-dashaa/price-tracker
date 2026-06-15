@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Project data & secrets
+data/
+.env
+
+# OS
+.DS_Store

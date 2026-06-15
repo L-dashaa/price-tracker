@@ -1,0 +1,25 @@
+services:
+  price-tracker:
+    build: .
+    image: price-tracker:latest
+    container_name: price-tracker
+    restart: unless-stopped
+
+    # Telegram credentials are optional — the .env file isn't required to exist.
+    env_file:
+      - path: .env
+        required: false
+
+    environment:
+      # Run every 24h by default. Set to empty / remove for one-shot mode.
+      RUN_INTERVAL_SECONDS: ${RUN_INTERVAL_SECONDS:-86400}
+
+    # Override the default scrape arguments here if you like.
+    command: ["--pages", "3", "--export"]
+
+    # Persist the SQLite database and CSV exports across container restarts.
+    volumes:
+      - tracker-data:/app/data
+
+volumes:
+  tracker-data:

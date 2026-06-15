@@ -1,0 +1,17 @@
+# Keep the build context (and image) lean
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Runtime data and secrets must never go in the image
+data/
+.env
+
+# Dev-only files
+tests/
+requirements-dev.txt
+*.md
+.git/
+.gitignore
